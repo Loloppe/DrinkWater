@@ -6,7 +6,7 @@ namespace DrinkWater.Managers
 {
 	internal sealed class DrinkWaterPauseManager : IInitializable, IDisposable
 	{
-		private DateTime _pauseStartTime;
+		private DateTime? _pauseStartTime;
 
 		private readonly PauseController _pauseController;
 		private readonly DrinkWaterValues _drinkWaterValues;
@@ -22,14 +22,17 @@ namespace DrinkWater.Managers
 			_pauseStartTime = DateTime.Now;
 		}
 
-		private void PauseControllerOndidResumeEvent()
-		{
-			_drinkWaterValues._pauseTimeInSeconds += (int) (DateTime.Now - _pauseStartTime).TotalSeconds;
-		}
+		private void PauseControllerOndidResumeEvent() => AddPauseTime();
 
-		private void PauseControllerOndidReturnToMenuEvent()
+		private void PauseControllerOndidReturnToMenuEvent() => AddPauseTime();
+
+		private void AddPauseTime()
 		{
-			_drinkWaterValues._pauseTimeInSeconds += (int) (DateTime.Now - _pauseStartTime).TotalSeconds;
+			if (!(_pauseStartTime is { } startTime))
+				return;
+
+			_drinkWaterValues._pauseTimeInSeconds += (int) (DateTime.Now - startTime).TotalSeconds;
+			_pauseStartTime = null;
 		}
 
 		public void Initialize()
