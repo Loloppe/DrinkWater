@@ -75,9 +75,13 @@ namespace DrinkWater.UI.ViewControllers
 
         public void ShowDrinkWaterPanel(PanelMode mode)
         {
-            _previousFlowCoordinator = _mainFlowCoordinator.YoungestChildFlowCoordinatorOrSelf();
-            _previousFlowCoordinator.PresentFlowCoordinator(_drinkWaterFlowCoordinator, animationDirection: AnimationDirection.Horizontal);
             displayPanelNeeded = false;
+            var currentFlowCoordinator = _mainFlowCoordinator.YoungestChildFlowCoordinatorOrSelf();
+            if (currentFlowCoordinator == _drinkWaterFlowCoordinator)
+                return;
+
+            _previousFlowCoordinator = currentFlowCoordinator;
+            _previousFlowCoordinator.PresentFlowCoordinator(_drinkWaterFlowCoordinator, animationDirection: AnimationDirection.Horizontal, immediately: mode == PanelMode.None);
             _panelMode = mode;
         }
 
