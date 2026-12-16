@@ -19,9 +19,9 @@ namespace DrinkWater.Managers
 		private readonly DrinkWaterValues _drinkWaterValues;
 		private readonly GameScenesManager _gameScenesManager;
 		private readonly DrinkWaterPanelController _drinkWaterPanelController;
-		private readonly StandardLevelScenesTransitionSetupDataSO _standardLevelScenesTransitionSetupData;
+		private readonly StandardLevelScenesTransitionSetupData _standardLevelScenesTransitionSetupData;
 
-		public DrinkWaterManager(SiraLog siraLog, PluginConfig pluginConfig, ILevelFinisher levelFinisher, DrinkWaterValues drinkWaterValues, GameScenesManager gameScenesManager, DrinkWaterPanelController drinkWaterPanelController, StandardLevelScenesTransitionSetupDataSO standardLevelScenesTransitionSetupData)
+		public DrinkWaterManager(SiraLog siraLog, PluginConfig pluginConfig, ILevelFinisher levelFinisher, DrinkWaterValues drinkWaterValues, GameScenesManager gameScenesManager, DrinkWaterPanelController drinkWaterPanelController, StandardLevelScenesTransitionSetupData standardLevelScenesTransitionSetupData)
 		{
 			_siraLog = siraLog;
 			_pluginConfig = pluginConfig;
@@ -96,7 +96,7 @@ namespace DrinkWater.Managers
 				_playTime = 0f;
 			}
 
-			void TransitionDidFinishEvent(GameScenesManager.SceneTransitionType sceneTransitionType, ScenesTransitionSetupDataSO scenesTransitionSetupDataSo, DiContainer diContainer)
+			void TransitionDidFinishEvent(GameScenesManager.SceneTransitionType sceneTransitionType, ScenesTransitionSetupData scenesTransitionSetupData, DiContainer diContainer)
 			{
 				_gameScenesManager.transitionDidFinishEvent -= TransitionDidFinishEvent;
 				

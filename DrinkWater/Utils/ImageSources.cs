@@ -5,7 +5,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using IPA.Utilities;
-using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using SiraUtil.Logging;
 using SiraUtil.Web;
 using Random = UnityEngine.Random;
@@ -37,7 +37,7 @@ namespace DrinkWater.Utils
 			return source switch
 			{
 				Sources.Classic => GetClassicImageUrl(),
-				Sources.Nya => await Task.Run(() => GetApiImageUrl("https://api.waifu.pics/sfw/neko")),
+				Sources.Nya => await Task.Run(() => GetApiImageUrl("https://nekos.best/api/v2/neko", "results[0].url")),
 				Sources.Local => GetLocalImagePath(),
 				_ => GetClassicImageUrl()
 			};
@@ -57,7 +57,7 @@ namespace DrinkWater.Utils
 			return classicSources[Random.Range(0, classicSources.Length)];
 		}
 
-		private async Task<string> GetApiImageUrl(string apiUrl)
+		private async Task<string> GetApiImageUrl(string apiUrl, string urlJsonPath)
 		{
 			try
 			{
@@ -68,11 +68,12 @@ namespace DrinkWater.Utils
 					throw new HttpRequestException();
 				}
 				
-				var result = JsonConvert.DeserializeObject<WebAPIEntries>(Encoding.UTF8.GetString(await response.ReadAsByteArrayAsync()));
-				if (result?.Url != null)
+				var json = JObject.Parse(Encoding.UTF8.GetString(await response.ReadAsByteArrayAsync()));
+				var url = json.SelectToken(urlJsonPath)?.ToString();
+				if (!string.IsNullOrEmpty(url))
 				{
-					_siraLog.Info("Loading image from " + result.Url);
-					return result.Url;
+					_siraLog.Info("Loading image from " + url);
+					return url!;
 				}
 				_siraLog.Info("url is null. Loading Classic image instead");
 				return GetClassicImageUrl();
@@ -101,11 +102,5 @@ namespace DrinkWater.Utils
 			
 			return _localFiles!.Count == 0 ? "DrinkWater.Resources.AquaDrink.png" : _localFiles[Random.Range(0, _localFiles.Count)];
 		}
-	}
-	
-	internal class WebAPIEntries
-	{
-		[JsonProperty("url")]
-		public string? Url { get; set; }
 	}
 }
