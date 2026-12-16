@@ -12,7 +12,7 @@ Download the latest version of DrinkWater from [releases](https://github.com/Sir
 
 DrinkWater requires BSML and SiraUtil, which can both be found in ModAssistant.
 ## Contribution
-Feel free to point out any suggestions or improvements by submitting a PR or contacting me on Discord (loloppe).
+Feel free to point out any suggestions or improvements by submitting a PR or contacting me on Discord (loloppe).  
 MIT license added after getting permissions from the original dev.
 
 ![DrinkWater Image](DrinkWaterImage.png)
